@@ -6,9 +6,7 @@ import {
   Step,
   StepLabel,
   Stepper,
-  Typography,
-  useTheme,
-  useMediaQuery,
+  Typography
 } from '@mui/material';
 import { useForm, FormProvider } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
