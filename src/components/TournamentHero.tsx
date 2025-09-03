@@ -105,7 +105,7 @@ export const TournamentHero: React.FC = () => {
                     <ul style={{ margin: 0, paddingLeft: 20 }}>
                       <li>Fecha: Domingo 21 de Septiembre</li>
                       <li>Inscripción: Gratuita</li>
-                      <li>Arbitraje: $50,000 (pago el día del torneo)</li>
+                      <li>Arbitraje: $50,000 se paga via whatsapp</li>
                       <li>Inscripciones hasta: 12 de Septiembre</li>
                     </ul>
                   </Typography>

@@ -223,6 +223,7 @@ export const TeamInformationForm: React.FC = () => {
         <TextField
           label="Número de Celular"
           fullWidth
+          placeholder="ej: 3001234567"
           {...register('step1.representante_celular')}
           error={!!formErrors.step1?.representante_celular}
           helperText={formErrors.step1?.representante_celular?.message}

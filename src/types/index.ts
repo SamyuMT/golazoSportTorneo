@@ -13,7 +13,7 @@ export interface Player {
   apellidos: string;
   cedula: string;
   celular: string;
-  rol: 'Capitan' | 'Jugador' | 'Representante';
+  rol: 'Capitan' | 'Jugador';
   talla_calzado: number;
 }
 

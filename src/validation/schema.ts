@@ -1,6 +1,6 @@
 import * as yup from 'yup';
 
-const phoneRegExp = /^\+57[0-9]{10}$/;
+const phoneRegExp = /^[0-9]{10}$/;
 
 const step1Schema = yup.object().shape({
   nombre_equipo: yup.string().required('El nombre del equipo es requerido'),
@@ -14,7 +14,7 @@ const step1Schema = yup.object().shape({
     .required('El correo electrónico es requerido'),
   representante_celular: yup
     .string()
-    .matches(phoneRegExp, 'El número debe comenzar con +57 seguido de 10 dígitos')
+    .matches(phoneRegExp, 'El número debe tener exactamente 10 dígitos')
     .required('El número de celular es requerido'),
   aceptacion_datos: yup
     .boolean()
@@ -29,15 +29,15 @@ const playerSchema = yup.object().shape({
   apellidos: yup.string().required('Los apellidos son requeridos'),
   cedula: yup
     .string()
-    .matches(/^[0-9]{8,10}$/, 'La cédula debe tener entre 8 y 10 dígitos')
+    .matches(/^[0-9]+$/, 'La cédula debe contener solo números')
     .required('La cédula es requerida'),
   celular: yup
     .string()
-    .matches(phoneRegExp, 'El número debe comenzar con +57 seguido de 10 dígitos')
+    .matches(phoneRegExp, 'El número debe tener exactamente 10 dígitos')
     .required('El número de celular es requerido'),
   rol: yup
     .string()
-    .oneOf(['Capitan', 'Jugador', 'Representante'], 'Rol inválido')
+    .oneOf(['Capitan', 'Jugador'], 'Rol inválido')
     .required('El rol es requerido'),
   talla_calzado: yup
     .number()
@@ -74,14 +74,13 @@ const step2Schema = yup.object().shape({
       }
     )
     .test(
-      'oneCapitanOneRepresentante',
-      'Debe haber exactamente un Capitán y un Representante',
+      'oneCapitan',
+      'Debe haber exactamente un Capitán',
       (value) => {
         if (!value) return true;
         const roles = value.map((player) => player?.rol);
         const capitanes = roles.filter((rol) => rol === 'Capitan');
-        const representantes = roles.filter((rol) => rol === 'Representante');
-        return capitanes.length === 1 && representantes.length === 1;
+        return capitanes.length === 1;
       }
     )
     .required('Debe registrar los jugadores'),
